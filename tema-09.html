@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INGLÉS - TEMA 09 · Examen Online</title>
+  <style>
+    
+    /* General Setup & Mobile First */
+    :root{ --bg:#120e26;--panel:rgba(15,12,41,.88);--text:#e0e0e0;--muted:#b9b9c6;--cyan:#00ffff;--magenta:#c0f;--violet:#8e2de2;--blue:#1e90ff;--amber:#ffd700;--orange:#ffa500;--green:#00ff7f;--red:#ff4500; --shadow:0 0 15px rgba(0,255,255,.3),0 0 25px rgba(75,0,130,.4) } body{background-image:linear-gradient(30deg,rgba(0,220,220,.06) 12%,transparent 12.5%,transparent 87%,rgba(0,220,220,.06) 87.5%,rgba(0,220,220,.06)),linear-gradient(90deg,rgba(0,220,220,.08) 12%,transparent 12.5%,transparent 87%,rgba(0,220,220,.08) 87.5%,rgba(0,220,220,.08)),linear-gradient(-30deg,rgba(0,220,220,.06) 12%,transparent 12.5%,transparent 87%,rgba(0,220,220,.06) 87.5%,rgba(0,220,220,.06));background-size:44px 76px;background-attachment:fixed;}
+    html{scrollbar-width:none;scroll-behavior:smooth}
+    body::-webkit-scrollbar{display:none}
+    body{margin:0;padding:12px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;min-height:100vh;display:flex;flex-direction:column;gap:18px;overflow-x:hidden}
+    aside#dashboard{order:2;background:var(--panel);border:1px solid rgba(255,255,255,.2);border-radius:14px;box-shadow:var(--shadow);backdrop-filter:blur(6px);padding:16px;display:flex;flex-direction:column;gap:14px}
+    aside#dashboard{scrollbar-width:thin;scrollbar-color:var(--cyan) rgba(10,8,30,.6)}aside#dashboard::-webkit-scrollbar{width:8px}aside#dashboard::-webkit-scrollbar-track{background:rgba(10,8,30,.6);border-radius:10px}aside#dashboard::-webkit-scrollbar-thumb{background-color:var(--cyan);border-radius:10px;border:2px solid transparent;background-clip:content-box}aside#dashboard::-webkit-scrollbar-thumb:hover{background-color:var(--violet)}
+    .card{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;background:rgba(10,8,30,.6)}
+    .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+    .muted{color:var(--muted);font-size:.9rem}
+    .ring{width:120px;height:120px;margin:4px auto;position:relative}
+    .ring svg{transform:rotate(-90deg);width:120px;height:120px;display:block}
+    .ring .label{position:absolute;inset:0;display:grid;place-items:center;font-weight:800}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .badge{border-radius:8px;padding:8px 10px;text-align:center;font-weight:800}
+    .ok{color:var(--green);border:1px solid rgba(0,255,127,.5);text-shadow:0 0 6px rgba(0,255,127,.6)}
+    .ko{color:var(--red);border:1px solid rgba(255,69,0,.5);text-shadow:0 0 6px rgba(255,69,0,.6)}
+    .sk{color:var(--amber);border:1px solid rgba(255,215,0,.5);text-shadow:0 0 6px rgba(255,215,0,.6)}
+    .sc{color:var(--cyan);border:1px solid rgba(0,255,255,.5);text-shadow:0 0 6px rgba(0,255,255,.6)}
+    .controls{display:none !important} .settings{display:none!important}
+    button{padding:10px 14px;font-size:.98rem;font-weight:800;border:none;border-radius:10px;color:#fff;cursor:pointer;transition:transform .15s,box-shadow .2s;text-shadow:0 0 5px rgba(255,255,255,.7);background:linear-gradient(145deg,#4a00e0,#8e2de2);box-shadow:0 4px 0 rgba(30,0,60,.8),0 6px 15px rgba(0,0,0,.4)}
+    button:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(30,0,60,.8),0 6px 20px rgba(0,0,0,.5),0 0 15px var(--magenta),0 0 25px var(--magenta)}
+    .btn-blue{background:linear-gradient(145deg,#00bfff,#1e90ff)}.btn-amber{background:linear-gradient(145deg,#ff8c00,#ffa500)}.btn-red{background:linear-gradient(145deg,#ff4b2b,#ff416c)}
+    main{order:1;display:flex;justify-content:center;align-items:flex-start}
+    #quiz-container{background:var(--panel);padding:18px 14px;border-radius:15px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.3);width:100%;backdrop-filter:blur(6px);box-sizing:border-box}
+    h1{text-align:center;color:#fff;margin:0 0 8px;font-weight:900;letter-spacing:.4px;text-shadow:0 0 8px var(--primary-shadow,.7),0 0 12px var(--primary-shadow,.5);font-size:1.5rem;}
+    #live-stats-container{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:rgba(10,8,30,.7);padding:8px;margin-bottom:16px;font-size:.9rem}
+    #question-counter{font-size:.95rem;color:var(--cyan);text-align:right;margin:6px 0 10px;text-shadow:0 0 5px rgba(0,255,255,.5)}
+    #question-text{font-size:1.1rem;font-weight:800;margin-bottom:12px;color:#f5f5f5;text-shadow:1px 1px 2px rgba(0,0,0,.5)}
+    #options-container{display:grid;gap:10px;margin-bottom:10px}
+    .option{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(75,0,130,.7);border-radius:10px;cursor:pointer;background:rgba(48,43,99,.6);transition:.2s}
+    .option:hover{background:rgba(75,0,130,.7);border-color:var(--cyan);box-shadow:0 0 8px rgba(0,255,255,.4)}
+    .option input[type=radio]{accent-color:var(--cyan);transform:scale(1.2)}
+    #timer-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin:6px 0 0}
+    #timer-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px rgba(0,255,255,.6)}
+    #feedback-container{margin-top:10px;padding:14px;border-radius:10px;font-weight:800;border:2px solid transparent;box-shadow:0 0 10px rgba(255,255,255,.15)}
+    .feedback-correct{background:rgba(0,255,127,.12);border-color:var(--green);color:var(--green)}
+    .feedback-incorrect{background:rgba(255,69,0,.12);border-color:var(--red);color:var(--red)}
+    .feedback-skipped{background:rgba(255,215,0,.12);border-color:var(--amber);color:var(--amber)}
+    .feedback-explanation{font-weight:600;margin-top:10px;font-size:.95rem;color:#f0f0f0;text-shadow:none}
+    .feedback-fundamento{display:block;margin-top:6px}
+    #navigation-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;align-items:center;}
+    .hidden{display:none!important}
+    .option.disabled{cursor:default;background:rgba(60,60,60,.6)!important;color:#aaa!important;border-color:#555!important;box-shadow:none!important}
+    #score-container{text-align:center;font-size:1.05rem;margin-top:10px;padding:18px;background:rgba(15,12,41,.9);border-radius:14px;border:1px solid var(--violet);box-shadow:0 0 15px rgba(142,45,226,.35)}
+    #final-score{display:inline-block;font-size:3.8rem;line-height:1;font-weight:900;margin:10px 0;text-shadow:0 0 16px currentColor,0 0 28px rgba(129,199,132,.45)}
+    #score-container p:has(#final-score){font-size:1.2rem;margin:14px 0 18px}
+    #score-breakdown{margin-top:12px;text-align:left;font-size:.95rem;max-height:none;overflow:visible;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px}
+    .navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin:8px 0 12px}
+    .pill{font-size:.9rem;padding:6px;border-radius:8px;text-align:center;border:1px solid rgba(255,255,255,.12);background:rgba(20,16,48,.6);color:var(--muted)}
+    .pill.ok{color:var(--green);border-color:rgba(0,255,127,.4)}.pill.ko{color:var(--red);border-color:rgba(255,69,0,.4)}.pill.sk{color:var(--amber);border-color:rgba(255,215,0,.4)}.pill.cur{outline:2px solid var(--cyan);color:#fff}
+    .toast{position:fixed;bottom:16px;right:16px;background:rgba(20,16,48,.95);color:var(--text);border:1px solid rgba(0,255,255,.35);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);z-index:99}
+    #final-overlay{position:fixed;inset:0;background:radial-gradient(1200px 600px at 50% 10%,rgba(0,255,255,.25),transparent 60%),radial-gradient(1200px 600px at 50% 90%,rgba(193,53,132,.25),transparent 60%),rgba(8,6,24,.96);display:grid;place-items:center;z-index:200;padding:12px}
+    #final-card{border:1px solid rgba(0,255,255,.5);border-radius:18px;padding:24px 16px;background:rgba(15,12,41,.88);box-shadow:0 0 30px rgba(0,255,255,.2),0 0 45px rgba(193,53,132,.18);text-align:center;max-width:720px;width:min(92%,720px)}
+    #final-title{font-size:1.8rem;font-weight:900;letter-spacing:.4px;text-shadow:0 0 12px rgba(0,255,255,.7)}
+    #final-score-big{font-size:3.5rem;font-weight:900;margin:6px 0 12px}
+    #final-msg{color:var(--muted);margin-bottom:14px}
+    #final-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .grade-green{color:var(--green);text-shadow:0 0 18px rgba(0,255,127,.6)}.grade-cyan{color:var(--cyan);text-shadow:0 0 18px rgba(0,255,255,.6)}.grade-amber{color:var(--amber);text-shadow:0 0 18px rgba(255,215,0,.6)}.grade-red{color:var(--red);text-shadow:0 0 18px rgba(255,69,0,.6)}
+    .confetti{position:fixed;top:-10px;width:8px;height:14px;opacity:.9;transform:rotate(15deg);z-index:201}
+    @keyframes fallConfetti{to{transform:translateY(110vh) rotate(360deg)}}
+    
+    .option.option-correct{background:rgba(0,255,127,.15)!important;border-color:var(--green)!important;box-shadow:0 0 8px rgba(0,255,127,.5)!important}
+    .option.option-incorrect{background:rgba(255,69,0,.15)!important;border-color:var(--red)!important}
+    .breakdown-item{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}.breakdown-item:last-child{border-bottom:none;margin-bottom:0}
+    .breakdown-item .q-text{font-weight:700;color:#fff;margin-bottom:8px}
+    .breakdown-item .chosen-ans{color:var(--red)}
+    .breakdown-item .correct-ans{color:var(--green)}
+    .breakdown-item .explanation{font-size:.9rem;color:var(--muted);margin-top:8px;background:rgba(0,0,0,.2);padding:8px;border-radius:6px}
+    #score-breakdown h3{margin:0 0 10px;color:var(--cyan);border-bottom:1px solid var(--cyan);padding-bottom:5px}
+    
+    /* Help Button Styles - Inline and Elegant */
+    .btn-help {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: .98rem;
+        transition: transform .2s, box-shadow .2s;
+        border: 1px solid rgba(255,255,255,0.1);
+        cursor: pointer;
+    }
+    .btn-help:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+        color: #fff;
+    }
+    .btn-help svg { width: 20px; height: 20px; }
+
+    /* Desktop Layout */
+    @media (min-width:980px){
+        body{padding:18px;min-height:100vh;overflow-y:auto;display:grid;grid-template-columns:320px 1fr}
+        aside#dashboard{order:initial;overflow-y:auto}
+        main{order:initial}
+        #quiz-container{padding:22px 18px}
+        h1{font-size:1.7rem}
+        #question-text{font-size:1.2rem}
+        #final-card{padding:28px 24px}
+        #final-title{font-size:2.2rem}
+        #final-score-big{font-size:4rem}
+    }
+    
+    @media print{body{background:none;display:block;padding:0}aside#dashboard{display:none}#quiz-container{box-shadow:none;border:0}#final-overlay{display:none!important}.btn-help{display:none}}
+    #export-csv-final,#export-json-final,#ovl-export-csv,#ovl-export-json{display:none!important}
+
+    :root{--bg:#1a2b23;--panel:rgba(18,30,22,.88);--text:#d5e0d8;--muted:#a0b0a8;--cyan:#66bb6a;--magenta:#81c784;--violet:#4caf50;--blue:#2e7d32;--amber:#a5d6a7;--orange:#ffb74d;--green:#81c784;--red:#e57373;--shadow:0 0 15px rgba(102,187,106,.3),0 0 25px rgba(46,125,50,.4);} body{background-image:radial-gradient(rgba(120, 200, 120, 0.1) 1px, transparent 1.2px);background-size: 15px 15px;background-attachment:fixed;}
+  </style>
+</head>
+<body>
+  <aside id="dashboard" aria-label="Panel de control del examen">
+    <div class="card">
+        <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"></circle><circle id="ring-progress" cx="60" cy="60" r="52" fill="none" stroke="var(--cyan)" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="filter:drop-shadow(0 0 6px var(--primary-shadow, .8))"></circle></svg>
+            <div class="label"><span id="ring-label">0%</span></div>
+        </div>
+        <div class="row"><span class="muted">Pregunta</span><strong id="ring-step">1 / 0</strong></div>
+        <div class="row"><span class="muted">Precisión</span><strong id="ring-acc">0%</strong></div>
+        <div class="row"><span class="muted">Penalización T</span><strong id="ring-T">3</strong></div>
+        <div class="row"><span class="muted">Tiempo</span><strong id="ring-time">—</strong></div>
+    </div>
+    <div class="card">
+      <div class="stat-grid">
+        <div class="badge ok">Aciertos <span id="s-ok">0</span></div>
+        <div class="badge ko">Fallos <span id="s-ko">0</span></div>
+        <div class="badge sk">Omitidas <span id="s-sk">0</span></div>
+        <div class="badge sc">Puntuación <span id="s-sc">0.00</span></div>
+      </div>
+    </div>
+    <div class="card">
+        <div id="mini-nav" class="navigator" aria-label="Estado de preguntas"></div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="quiz-container" role="region" aria-label="Examen">
+      <h1>INGLÉS - TEMA 09</h1>
+      <div id="live-stats-container" aria-live="polite">
+        <span class="stat-item">Aciertos: <strong id="live-correct" class="stat-correct">0</strong></span>
+        <span class="stat-item">Fallos: <strong id="live-incorrect" class="stat-incorrect">0</strong></span>
+        <span class="stat-item">Omitidas: <strong id="live-skipped" class="stat-skipped">0</strong></span>
+        <span class="stat-item">Puntuación: <strong id="live-score" class="stat-score">0.00</strong></span>
+      </div>
+      <div id="question-counter"></div>
+      <div id="question-text"></div>
+      <div id="options-container" role="radiogroup" aria-label="Opciones de respuesta"></div>
+      <div id="timer-bar" class="hidden"><div id="timer-fill"></div></div>
+      <div id="feedback-container" class="hidden" aria-live="polite"></div>
+      <div id="navigation-buttons">
+        <button id="submit-btn">Responder</button>
+        <button id="skip-btn" class="btn-amber">Pasar Pregunta</button>
+        <button id="next-btn" class="hidden btn-blue">Siguiente Pregunta</button>
+        <button id="restart-btn" class="hidden btn-blue">Reiniciar Examen</button>
+        
+<a href="https://notebooklm.google.com/notebook/699ef97e-a8a7-4a2a-b963-1327cb258d70/preview" target="_blank" aria-label="Resolver dudas con IA" class="btn-help">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+  </svg>
+  <span>... Pregúntame si tienes dudas</span>
+</a>
+
+      </div>
+      <div id="score-container" class="hidden" aria-live="polite">
+        <h2>¡Examen finalizado!</h2>
+        <p>Aciertos: <strong id="counts-correct">0</strong></p>
+        <p>Fallos: <strong id="counts-incorrect">0</strong></p>
+        <p>Omitidas: <strong id="counts-skipped">0</strong></p>
+        <p>Tu puntuación final es: <strong id="final-score">0.00</strong></p>
+        <div id="score-breakdown"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button id="restart-btn-2">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="final-overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="final-card">
+      <div id="final-title">Resultado del examen</div>
+      <div id="final-score-big" class="grade-cyan">0.00</div>
+      <div id="final-msg">Buen trabajo.</div>
+      <div id="final-actions">
+        <button id="ovl-restart" class="btn-red">Reiniciar</button>
+        <button id="ovl-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="application/json" id="quiz-data">
+{
+  "title": "INGLÉS - TEMA 09",
+  "items": [
+    {
+      "question": "¿Cuál de las siguientes expresiones se usa para preguntar de forma general \"dónde está\" un lugar?",
+      "options": [
+        "Go straight on",
+        "Turn right",
+        "Where is the _______?",
+        "It's on your left"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: \"Where is the _______?\" es una expresión para pedir direcciones. Las otras son para dar indicaciones o describir ubicaciones. Fundamento: Página 3, sección 2. Glossary, \"PEDIR DIRECCIONES\"."
+    },
+    {
+      "question": "Para indicar a alguien que continúe hacia adelante sin girar, ¿qué expresión es la más adecuada?",
+      "options": [
+        "Go on",
+        "Turn left",
+        "Take the first on the right",
+        "Cross at the traffic lights"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: \"Go on\" (y \"Go straight on\") es la expresión correcta para indicar que se debe ir recto. Fundamento: Página 3, sección 2. Glossary, \"RECTO\"."
+    },
+    {
+      "question": "Si te dicen \"It’s on your right\", ¿qué te están indicando?",
+      "options": [
+        "Debes girar a la izquierda.",
+        "La primera calle a la derecha.",
+        "El lugar está a tu izquierda.",
+        "El lugar está a tu derecha."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: \"It’s on your right\" se utiliza para señalar la ubicación de algo en el lado derecho del observador. Fundamento: Página 3, sección 2. Glossary, \"DERECHA\"."
+    },
+    {
+      "question": "¿Qué frase es un sinónimo directo de \"Turn left\" en el contexto de dar direcciones?",
+      "options": [
+        "Take the first on the left",
+        "Go straight on",
+        "Turn right",
+        "It's on your right"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: \"Take the first on the left\" es una alternativa para indicar girar a la izquierda. Fundamento: Página 3, sección 2. Glossary, \"IZQUIERDA\"."
+    },
+    {
+      "question": "Para expresar que un punto está en las inmediaciones de otro, ¿qué opción usarías?",
+      "options": [
+        "Far",
+        "Opposite",
+        "Close to",
+        "In front of"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: \"Close to\" (o \"near\") se utiliza para indicar proximidad. Fundamento: Página 3, sección 2. Glossary, \"OTRAS EXPRESIONES\"."
+    },
+    {
+      "question": "La instrucción \"Cross at the traffic lights\" significa que se debe:",
+      "options": [
+        "Detenerse en los semáforos.",
+        "Girar en la dirección de los semáforos.",
+        "Continuar recto pasando los semáforos sin cruzar.",
+        "Cruzar la calle en el punto de los semáforos."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: \"Cross at the traffic lights\" es la instrucción para cruzar la calle donde se encuentran los semáforos. Fundamento: Página 3, sección 2. Glossary, \"OTRAS EXPRESIONES\"."
+    },
+    {
+      "question": "¿Qué expresión se usa para describir un lugar que se encuentra directamente al otro lado de algo, enfrentado?",
+      "options": [
+        "Opposite",
+        "Next to",
+        "On the corner",
+        "Close to"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: \"Opposite\" significa que está enfrente o al lado opuesto. Fundamento: Página 3, sección 2. Glossary, \"OTRAS EXPRESIONES\"."
+    },
+    {
+      "question": "¿Qué lugar se está buscando en el diálogo de ejemplo de la sección \"Speaking\"?",
+      "options": [
+        "Una iglesia.",
+        "Un hospital.",
+        "Un supermercado.",
+        "Una estatua."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: La Persona A pregunta \"how to get to the supermarket\". Fundamento: Página 4, sección 4. Speaking, Diálogo A y B."
+    },
+    {
+      "question": "Al inicio del diálogo en la sección \"Speaking\", ¿qué elemento se usa como primera referencia visual para dar las direcciones?",
+      "options": [
+        "Una iglesia.",
+        "Una estatua grande.",
+        "Un semáforo.",
+        "Una casa grande al final de la calle."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: La Persona B pregunta: \"Do you see that big house at the end of the street?\". Fundamento: Página 4, sección 4. Speaking, Diálogo A y B."
+    },
+    {
+      "question": "Después de girar a la derecha al llegar a la casa, ¿qué referencia se le indica a la Persona A que verá en el diálogo de \"Speaking\"?",
+      "options": [
+        "Una estatua grande en una plaza.",
+        "Una iglesia.",
+        "La entrada al supermercado.",
+        "Un cruce de calles."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: La Persona B dice: \"When you arrive at that house, turn right. You will see a big statue in a square.\" Fundamento: Página 4, sección 4. Speaking, Diálogo A y B."
+    },
+    {
+      "question": "¿Qué forma principal y característica de estructuras gramaticales presentan los textos para pedir y dar direcciones según la sección \"Writing\"?",
+      "options": [
+        "Es un monólogo con oraciones condicionales.",
+        "Es una descripción con oraciones exclamativas.",
+        "Es un diálogo con estructuras imperativas.",
+        "Es un listado de pasos con oraciones pasivas."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: El texto menciona que \"Tiene forma de diálogo y a la vez, presenta estructuras imperativas\". Fundamento: Página 5, sección 6. Writing."
+    },
+    {
+      "question": "En el segundo ejemplo de diálogo de la sección \"Writing\", ¿a qué hospital necesita llegar la Persona 1?",
+      "options": [
+        "St. Jude’s Hospital.",
+        "St. Mark’s Hospital.",
+        "St. Mary’s Hospital.",
+        "General Hospital."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: La Persona 1 especifica: \"I need to go to St. Mary’s Hospital.\" Fundamento: Página 5, sección 6. Writing, Diálogo Person 1 y Person 2."
+    },
+    {
+      "question": "En el segundo diálogo de la sección \"Writing\", después de girar a la izquierda en la carretera principal, ¿qué se le indica a la Persona 1 que debe hacer?",
+      "options": [
+        "Caminar dos bloques después de cruzar la calle en la intersección.",
+        "Tomar un autobús en la parada cercana.",
+        "Girar inmediatamente a la derecha.",
+        "Buscar un letrero azul en el siguiente edificio."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: La Persona 2 dice: \"Then, turn left and keep walking until you see a big intersection with traffic lights. At the intersection, cross the street and continue walking straight for about two blocks.\". Fundamento: Página 5, sección 6. Writing, Diálogo Person 1 y Person 2."
+    },
+    {
+      "question": "¿Qué elemento es considerado \"crucial\" en la sección \"Mediation\" para reconocer el espacio y poder explicarlo?",
+      "options": [
+        "El sistema de transporte público.",
+        "El mapa.",
+        "Los puntos cardinales.",
+        "Las señales de tráfico."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El texto afirma: \"Un elemento clave en el espacio es el mapa. Es crucial reconocer el espacio en el mismo y ser capaz de explicarlo a partir de él.\" Fundamento: Página 6, sección 7. Mediation."
+    },
+    {
+      "question": "¿Cuál es la finalidad principal de las oraciones imperativas según la sección \"Grammar support\"?",
+      "options": [
+        "Expresar dudas o incertidumbre.",
+        "Dar órdenes o instrucciones.",
+        "Narrar eventos pasados.",
+        "Formular hipótesis."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Las oraciones imperativas se utilizan principalmente \"para dar órdenes o instrucciones\". Fundamento: Página 7, sección 9. Grammar support, \"ORACIONES IMPERATIVAS\"."
+    },
+    {
+      "question": "Una característica distintiva de la estructura de las oraciones imperativas es que:",
+      "options": [
+        "Siempre incluyen el sujeto \"you\" de forma explícita.",
+        "Carecen de un sujeto explícito.",
+        "El sujeto siempre es un pronombre personal.",
+        "El sujeto se coloca al final de la oración."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El texto indica: \"En esta oración podemos apreciar la estructura tan característica del imperativo: no tenemos sujeto.\" Fundamento: Página 7, sección 9. Grammar support, ejemplo \"Listen to me, please\"."
+    },
+    {
+      "question": "¿En qué forma gramatical se presenta el verbo en una oración imperativa afirmativa?",
+      "options": [
+        "Gerundio",
+        "Infinitivo con \"to\"",
+        "Pasado simple",
+        "Forma base"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: El verbo, \"en forma base, inicia la oración\". Fundamento: Página 7, sección 9. Grammar support, ejemplo \"Listen to me, please\"."
+    },
+    {
+      "question": "Para construir una oración imperativa negativa, ¿qué auxiliar se utiliza?",
+      "options": [
+        "Doesn't",
+        "Haven't",
+        "Don't",
+        "Isn't"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: Para las oraciones negativas, se emplea \"el auxiliar el forma negativa don't , y el verbo sigue teniendo forma base.\" Fundamento: Página 7, sección 9. Grammar support, ejemplo \"Don’t open the door\"."
+    },
+    {
+      "question": "En una oración como \"Do take a seat, please\", ¿cuál es la función específica del auxiliar \"Do\"?",
+      "options": [
+        "Indicar un consejo.",
+        "Solicitar una pregunta.",
+        "Negar la acción.",
+        "Enfatizar el imperativo."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: El \"do auxiliar... se utiliza para enfatizar el imperativo.\" Fundamento: Página 7, sección 9. Grammar support, ejemplo \"Do take a seat, please\"."
+    },
+    {
+      "question": "Si quieres indicar que vas a ir \"a pie\", ¿qué expresión usarías?",
+      "options": [
+        "By car",
+        "On foot",
+        "Go straight on",
+        "Cross at the traffic lights"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: \"On foot\" es la expresión para indicar que se va a pie. Fundamento: Página 3, sección 2. Glossary, \"OTRAS EXPRESIONES\"."
+    },
+    {
+      "question": "¿Cuál de las siguientes es una expresión formal para preguntar cómo llegar a un lugar?",
+      "options": [
+        "How could I get to…?",
+        "Where is the _______?",
+        "Turn right",
+        "It's on your left"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: \"How could I get to…?\" es una de las expresiones listadas para pedir direcciones. Fundamento: Página 3, sección 2. Glossary, \"PEDIR DIRECCIONES\"."
+    },
+    {
+      "question": "Después de que la Persona A ha girado a la izquierda tras ver la estatua en el diálogo de \"Speaking\", ¿qué instrucción recibe a continuación?",
+      "options": [
+        "Girar a la derecha.",
+        "Ir recto de nuevo.",
+        "Buscar el supermercado directamente.",
+        "Cruzar la calle en los semáforos."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: La Persona B dice: \"Next, you have to turn left, and go on again.\" 'Go on again' significa continuar recto. Fundamento: Página 4, sección 4. Speaking, Diálogo A y B."
+    },
+    {
+      "question": "El ejercicio propuesto en la sección \"Writing\" sobre diálogos de direcciones sugiere un rango de intervenciones por persona de:",
+      "options": [
+        "2 a 3.",
+        "4 a 7.",
+        "8 a 10.",
+        "Más de 10."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El texto especifica: \"Cada individuo debe tener entre 4 y 7 intervenciones.\" Fundamento: Página 5, sección 6. Writing, EJERCICIO PROPUESTO."
+    },
+    {
+      "question": "¿Cuál es el objetivo práctico del ejercicio propuesto en la sección \"Mediation\"?",
+      "options": [
+        "Estudiar la geografía local.",
+        "Practicar cómo pedir y dar direcciones utilizando un mapa.",
+        "Aprender a dibujar mapas precisos.",
+        "Analizar la evolución de los mapas."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: El ejercicio es \"Practica a pedir y dar direcciones, de un punto a otro del mapa que se muestra anteriormente.\" Fundamento: Página 6, sección 7. Mediation, EJERCICIO PROPUESTO."
+    },
+    {
+      "question": "Además de dar órdenes e instrucciones, ¿para qué otro propósito se pueden emplear las oraciones imperativas?",
+      "options": [
+        "Para expresar opiniones personales.",
+        "Para dar consejos.",
+        "Para describir rutinas diarias.",
+        "Para narrar cuentos."
+      ],
+      "correctAnswer": 1,
+      "explanation": "Explicación: Se menciona que \"también se pueden utilizar, por ejemplo, para dar consejos.\" Fundamento: Página 7, sección 9. Grammar support, \"ORACIONES IMPERATIVAS\"."
+    },
+    {
+      "question": "¿Qué palabra en el glosario indica una gran distancia?",
+      "options": [
+        "Next to",
+        "Close to",
+        "Opposite",
+        "Far"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: \"Far\" es la palabra para indicar lejanía. Fundamento: Página 3, sección 2. Glossary, \"OTRAS EXPRESIONES\"."
+    },
+    {
+      "question": "¿Qué expresión utiliza la Persona A en el diálogo de \"Speaking\" para agradecer la ayuda recibida?",
+      "options": [
+        "\"It was my pleasure.\"",
+        "\"Uhm, yes.\"",
+        "\"Fantastic, thank you so much for your help.\"",
+        "\"Okay, and then?\""
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: La Persona A finaliza el diálogo expresando su gratitud con esa frase. Fundamento: Página 4, sección 4. Speaking, Diálogo A y B."
+    },
+    {
+      "question": "En el segundo diálogo de la sección \"Writing\", ¿cómo se describe el hospital St. Mary's para su identificación final?",
+      "options": [
+        "Es un edificio pequeño sin señales.",
+        "Es el edificio directamente opuesto a la parada de autobús.",
+        "Es el único edificio en esa calle.",
+        "Es un edificio grande con un letrero rojo."
+      ],
+      "correctAnswer": 3,
+      "explanation": "Explicación: La Persona 2 dice: \"It’s a big building with a red sign.\" Fundamento: Página 5, sección 6. Writing, Diálogo Person 1 y Person 2."
+    },
+    {
+      "question": "¿Cuál de las siguientes afirmaciones sobre las oraciones imperativas es verdadera?",
+      "options": [
+        "Siempre necesitan un sujeto explícito como \"you\".",
+        "El verbo principal se conjuga en pretérito perfecto.",
+        "No siguen la estructura clásica de sujeto + verbo.",
+        "Usan el auxiliar \"do\" en todas sus formas."
+      ],
+      "correctAnswer": 2,
+      "explanation": "Explicación: El texto establece que estas oraciones \"siguen una estructura peculiar que no se basa en la clásica estructura de sujeto + verbo.\" Fundamento: Página 7, sección 9. Grammar support, \"ORACIONES IMPERATIVAS\"."
+    },
+    {
+      "question": "Si un café está \"on the corner\", ¿qué significa?",
+      "options": [
+        "Está en la intersección de dos calles.",
+        "Está en medio de la calle.",
+        "Está al final de la calle.",
+        "Está lejos de cualquier intersección."
+      ],
+      "correctAnswer": 0,
+      "explanation": "Explicación: \"It’s on the corner\" indica que algo está en la esquina, es decir, en la intersección. Fundamento: Página 3, sección 2. Glossary, \"OTRAS EXPRESIONES\"."
+    }
+  ]
+}
+</script>
+  <script>
+
+    function readEmbeddedJSON(){
+      try{
+        const source=document.getElementById("quiz-data");
+        if(!source) return null;
+        const payload=JSON.parse(source.textContent.trim());
+        if(!payload || !Array.isArray(payload.items)) return null;
+        const title=payload.title||"Examen Online";
+        const heading=document.querySelector("h1");
+        if(heading) heading.textContent=title;
+        document.title=title+" · Examen Online";
+        return payload.items.map((item,index)=>({
+          id:index,
+          question:String(item.question||""),
+          options:Array.isArray(item.options)?item.options.map(String):[],
+          correctAnswer:Number(item.correctAnswer),
+          explanation:String(item.explanation||"")
+        })).filter(item=>item.question && item.options.length && Number.isInteger(item.correctAnswer) && item.correctAnswer>=0 && item.correctAnswer<item.options.length);
+      }catch(error){
+        console.warn("JSON embebido inválido",error);
+        return null;
+      }
+    }
+
+    let quizData=readEmbeddedJSON()||[{question:"Demo. Sustituye el JSON embebido.",options:["Opción A","Opción B"],correctAnswer:0,explanation:""}];
+    const settings={penaltyMode:"auto",customT:3,timerEnabled:false,timerSeconds:60,shuffleQ:false,shuffleO:false,autoExplain:true};
+    const maxScore=10,totalQuestions=quizData.length,storageKey="exam-progress:"+document.title.toLowerCase().replace(/[^a-z0-9]+/gi,"-");
+    const quizSignature=JSON.stringify(quizData.map(item=>({q:item.question,options:item.options,correct:item.correctAnswer})));
+    let order=Array.from({length:totalQuestions},(_,index)=>index),currentQuestionIndex=0,correctCount=0,incorrectCount=0,skippedCount=0,results=[],qStartTime=null,countdown=null,timeLeft=settings.timerSeconds,reviewMode=false;
+    const $=selector=>document.querySelector(selector),$$=selector=>Array.from(document.querySelectorAll(selector));
+
+    const questionCounterEl=$("#question-counter"),questionTextEl=$("#question-text"),optionsContainerEl=$("#options-container"),feedbackContainerEl=$("#feedback-container"),submitBtn=$("#submit-btn"),skipBtn=$("#skip-btn"),nextBtn=$("#next-btn"),scoreContainerEl=$("#score-container"),finalScoreEl=$("#final-score"),correctCountsEl=$("#counts-correct"),incorrectCountsEl=$("#counts-incorrect"),skippedCountsEl=$("#counts-skipped"),finalOverlay=$("#final-overlay"),finalScoreBig=$("#final-score-big"),finalMsg=$("#final-msg");
+
+    function toast(message,duration=1800){
+      const node=$("#toast");
+      if(!node) return;
+      node.textContent=message;
+      node.classList.remove("hidden");
+      setTimeout(()=>node.classList.add("hidden"),duration);
+    }
+    function shuffleInPlace(items){
+      for(let index=items.length-1;index>0;index--){
+        const swap=Math.floor(Math.random()*(index+1));
+        [items[index],items[swap]]=[items[swap],items[index]];
+      }
+    }
+    function getPenaltyT(){
+      return settings.penaltyMode==="manual"?Math.max(1,Number(settings.customT||3)):totalQuestions===30?3:totalQuestions===20?4:totalQuestions===10?6:3;
+    }
+    function computeLiveScore(){
+      const raw=Math.max(0,correctCount-incorrectCount/getPenaltyT());
+      return Math.min(maxScore,raw/totalQuestions*maxScore);
+    }
+    function currentQ(){return quizData[order[currentQuestionIndex]]}
+    function currentOriginalIndex(){return order[currentQuestionIndex]}
+    function normalizeExplanation(text){
+      const clean=String(text||"").trim();
+      return clean.replace(/^explicaci[oó]n:\s*/i,"");
+    }
+    function escapeHtml(value){
+      return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function formatExplanation(text){
+      return escapeHtml(normalizeExplanation(text)).replace(/fundamento:/gi,'<br><span class="feedback-fundamento"><strong>Fundamento:</strong></span>');
+    }
+    function getResultForQuestion(originalIndex){
+      return results.find(result=>result.qIndex===originalIndex)||null;
+    }
+    function saveProgress(){
+      try{
+        localStorage.setItem(storageKey,JSON.stringify({signature:quizSignature,order,currentQuestionIndex,results,reviewMode}));
+      }catch(error){}
+    }
+    function restoreProgress(){
+      try{
+        const saved=JSON.parse(localStorage.getItem(storageKey)||"null");
+        if(!saved || saved.signature!==quizSignature || !Array.isArray(saved.order) || !Array.isArray(saved.results)) return false;
+        const validOrder=saved.order.every(index=>Number.isInteger(index)&&index>=0&&index<quizData.length);
+        if(!validOrder) return false;
+        order=saved.order;
+        results=saved.results.filter(result=>Number.isInteger(result.qIndex)&&result.qIndex>=0&&result.qIndex<quizData.length);
+        currentQuestionIndex=Math.min(Math.max(0,Number(saved.currentQuestionIndex)||0),order.length-1);
+        reviewMode=Boolean(saved.reviewMode);
+        recalculateCounts();
+        return true;
+      }catch(error){
+        return false;
+      }
+    }
+    function clearProgress(){
+      try{localStorage.removeItem(storageKey)}catch(error){}
+    }
+    function recalculateCounts(){
+      correctCount=results.filter(result=>result.outcome==="ok").length;
+      incorrectCount=results.filter(result=>result.outcome==="ko").length;
+      skippedCount=results.filter(result=>result.outcome==="sk").length;
+    }
+    function updateRing(){
+      const answered=correctCount+incorrectCount+skippedCount;
+      const progress=Math.max(0,Math.min(1,answered/totalQuestions));
+      const circumference=326.728;
+      $("#ring-progress")?.setAttribute("stroke-dashoffset",(circumference-circumference*progress).toFixed(2));
+      if($("#ring-label")) $("#ring-label").textContent=Math.round(100*progress)+"%";
+      if($("#ring-step")) $("#ring-step").textContent=(currentQuestionIndex+1)+" / "+order.length;
+      if($("#ring-acc")) $("#ring-acc").textContent=Math.round(100*(answered?correctCount/answered:0))+"%";
+      if($("#ring-T")) $("#ring-T").textContent=getPenaltyT();
+      if($("#ring-time")) $("#ring-time").textContent=settings.timerEnabled?String(timeLeft)+"s":"—";
+    }
+    function updateMiniNav(){
+      const nav=$("#mini-nav");
+      if(!nav) return;
+      nav.innerHTML="";
+      order.forEach((originalIndex,visibleIndex)=>{
+        const pill=document.createElement("button");
+        pill.type="button";
+        pill.className="pill";
+        pill.textContent=String(visibleIndex+1);
+        pill.setAttribute("aria-label","Ir a la pregunta "+(visibleIndex+1));
+        const result=getResultForQuestion(originalIndex);
+        if(result) pill.classList.add(result.outcome==="ok"?"ok":result.outcome==="ko"?"ko":"sk");
+        if(visibleIndex===currentQuestionIndex) pill.classList.add("cur");
+        pill.addEventListener("click",()=>goToQuestion(visibleIndex));
+        nav.appendChild(pill);
+      });
+    }
+    function updateLiveStatsBars(){
+      const score=computeLiveScore();
+      $("#live-correct").textContent=correctCount;
+      $("#live-incorrect").textContent=incorrectCount;
+      $("#live-skipped").textContent=skippedCount;
+      $("#live-score").textContent=score.toFixed(2);
+      $("#s-ok").textContent=correctCount;
+      $("#s-ko").textContent=incorrectCount;
+      $("#s-sk").textContent=skippedCount;
+      $("#s-sc").textContent=score.toFixed(2);
+    }
+    function prepareQuestionOptions(question){
+      if(!question._order){
+        question._order=question.options.map((_,index)=>index);
+        if(settings.shuffleO) shuffleInPlace(question._order);
+      }
+      return question._order;
+    }
+    function selectedVisibleIndex(){
+      const checked=$('#options-container input[name="answer"]:checked');
+      return checked?Number(checked.value):null;
+    }
+    function disableOptions(){
+      $$('#options-container input[type="radio"]').forEach(input=>input.disabled=true);
+      $$("#options-container .option").forEach(option=>option.classList.add("disabled"));
+    }
+    function applyStoredResult(){
+      const result=getResultForQuestion(currentOriginalIndex());
+      if(!result) return false;
+      const visibleChosen=result.chosen==null?null:currentQ()._order.indexOf(result.chosen);
+      if(visibleChosen!==null && visibleChosen>=0){
+        const input=$("#opt"+visibleChosen);
+        if(input) input.checked=true;
+      }
+      showFeedback(result.outcome==="ok",result.outcome==="sk",visibleChosen,false);
+      return true;
+    }
+    function loadQuestion(){
+      questionCounterEl.classList.remove("hidden");
+      questionTextEl.classList.remove("hidden");
+      optionsContainerEl.classList.remove("hidden");
+      $("#navigation-buttons").classList.remove("hidden");
+      scoreContainerEl.classList.add("hidden");
+      feedbackContainerEl.className="hidden";
+      feedbackContainerEl.textContent="";
+      const question=currentQ();
+      questionCounterEl.textContent="Pregunta "+(currentQuestionIndex+1)+" de "+order.length;
+      questionTextEl.textContent=question.question;
+      optionsContainerEl.innerHTML="";
+      prepareQuestionOptions(question).forEach((optionIndex,visibleIndex)=>{
+        const option=document.createElement("div");
+        option.className="option";
+        const input=document.createElement("input");
+        input.type="radio";
+        input.name="answer";
+        input.value=String(visibleIndex);
+        input.id="opt"+visibleIndex;
+        const label=document.createElement("label");
+        label.htmlFor=input.id;
+        label.textContent=question.options[optionIndex];
+        option.append(input,label);
+        option.addEventListener("click",event=>{
+          if(event.target!==input && event.target!==label && !input.disabled) input.checked=true;
+        });
+        optionsContainerEl.appendChild(option);
+      });
+      submitBtn.classList.remove("hidden");
+      skipBtn.classList.remove("hidden");
+      nextBtn.classList.add("hidden");
+      submitBtn.disabled=false;
+      skipBtn.disabled=false;
+      nextBtn.disabled=true;
+      qStartTime=performance.now();
+      const alreadyAnswered=applyStoredResult();
+      if(alreadyAnswered){
+        submitBtn.classList.add("hidden");
+        skipBtn.classList.add("hidden");
+        nextBtn.classList.remove("hidden");
+        nextBtn.disabled=false;
+      }
+      updateMiniNav();
+      updateRing();
+      updateLiveStatsBars();
+      saveProgress();
+    }
+    function commitResult(outcome,visibleChoice=null){
+      const originalIndex=currentOriginalIndex();
+      const question=quizData[originalIndex];
+      const chosen=visibleChoice!==null?(question._order?question._order[visibleChoice]:visibleChoice):null;
+      const seconds=qStartTime?Math.max(0,Math.round((performance.now()-qStartTime)/1000)):null;
+      const existing=results.findIndex(result=>result.qIndex===originalIndex);
+      const entry={qIndex:originalIndex,outcome,chosen,correct:question.correctAnswer,time:seconds};
+      if(existing>=0) results[existing]=entry;
+      else results.push(entry);
+      recalculateCounts();
+      saveProgress();
+    }
+    function showFeedback(correct,skipped=false,visibleChoice=null,shouldDisable=true){
+      const question=currentQ();
+      feedbackContainerEl.classList.remove("hidden","feedback-correct","feedback-incorrect","feedback-skipped");
+      let headline="";
+      if(skipped){feedbackContainerEl.classList.add("feedback-skipped");headline="Pregunta omitida."}
+      else if(correct){feedbackContainerEl.classList.add("feedback-correct");headline="¡Correcto!"}
+      else{feedbackContainerEl.classList.add("feedback-incorrect");headline="Incorrecto."}
+      if(shouldDisable) disableOptions();
+      const correctVisible=question._order.indexOf(question.correctAnswer);
+      const correctNode=document.querySelector("#opt"+correctVisible);
+      if(correctNode) correctNode.parentElement.classList.add("option-correct");
+      if(!correct && !skipped && visibleChoice!==null){
+        const wrongNode=document.querySelector("#opt"+visibleChoice);
+        if(wrongNode) wrongNode.parentElement.classList.add("option-incorrect");
+      }
+      const explanation=document.createElement("div");
+      explanation.className="feedback-explanation";
+      let html="<strong>"+headline+"</strong>";
+      if(skipped) html+="<br><strong>Respuesta correcta:</strong> "+escapeHtml(question.options[question.correctAnswer]);
+      const body=formatExplanation(question.explanation);
+      feedbackContainerEl.innerHTML=html;
+      if(body){
+        explanation.innerHTML="<strong>Explicación:</strong> "+body;
+        feedbackContainerEl.appendChild(explanation);
+      }
+      submitBtn.classList.add("hidden");
+      skipBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+      nextBtn.disabled=false;
+      updateMiniNav();
+      updateRing();
+      updateLiveStatsBars();
+    }
+    function submitAnswer(){
+      const choice=selectedVisibleIndex();
+      if(choice===null){alert("Por favor, selecciona una respuesta.");return}
+      submitBtn.disabled=true;
+      skipBtn.disabled=true;
+      const question=currentQ();
+      const realChoice=question._order?question._order[choice]:choice;
+      const correct=realChoice===question.correctAnswer;
+      commitResult(correct?"ok":"ko",choice);
+      showFeedback(correct,false,choice);
+    }
+    function skipQuestion(){
+      submitBtn.disabled=true;
+      skipBtn.disabled=true;
+      commitResult("sk",null);
+      showFeedback(false,true,null);
+    }
+    function goToQuestion(index){
+      if(index<0 || index>=order.length) return;
+      currentQuestionIndex=index;
+      loadQuestion();
+    }
+    function nextQuestion(){
+      nextBtn.disabled=true;
+      if(currentQuestionIndex<order.length-1){
+        currentQuestionIndex++;
+        loadQuestion();
+      }else{
+        showFinalScore();
+      }
+    }
+    function gradeClass(score){
+      return score>=5?"grade-green":"grade-red";
+    }
+    function showFinalScore(){
+      const score=computeLiveScore();
+      questionTextEl.textContent="";
+      optionsContainerEl.innerHTML="";
+      $("#timer-bar").classList.add("hidden");
+      questionCounterEl.textContent="";
+      feedbackContainerEl.className="hidden";
+      finalScoreEl.textContent=score.toFixed(2);
+      finalScoreEl.classList.remove("grade-green","grade-red","grade-cyan","grade-amber");
+      finalScoreEl.classList.add(gradeClass(score));
+      correctCountsEl.textContent=correctCount;
+      incorrectCountsEl.textContent=incorrectCount;
+      skippedCountsEl.textContent=skippedCount;
+      questionCounterEl.classList.add("hidden");
+      questionTextEl.classList.add("hidden");
+      optionsContainerEl.classList.add("hidden");
+      $("#navigation-buttons").classList.add("hidden");
+      scoreContainerEl.classList.remove("hidden");
+      $("#restart-btn-2").onclick=restartQuiz;
+      renderReview();
+      updateRing();
+      finalScoreBig.textContent=score.toFixed(2);
+      finalScoreBig.className="";
+      finalScoreBig.classList.add(gradeClass(score));
+      finalMsg.textContent=score>=9?"Excelente rendimiento.":score>=7?"Muy buen trabajo.":score>=5?"Aprobado. Puedes mejorar.":"No alcanzaste el aprobado esta vez.";
+      finalOverlay.classList.add("hidden");
+      confettiBurst(120);
+      saveProgress();
+    }
+    function renderReview(){
+      const box=$("#score-breakdown");
+      const review=results.filter(result=>result.outcome!=="ok");
+      if(!review.length){
+        box.innerHTML='<p style="text-align:center; padding: 20px 0;">¡Felicidades, no has tenido fallos ni omitidas!</p>';
+        return;
+      }
+      let html="<h3>Repaso de fallos y omitidas:</h3>";
+      review.forEach(result=>{
+        const question=quizData[result.qIndex];
+        const chosen=result.chosen!==null?question.options[result.chosen]:"No respondida";
+        const correct=question.options[result.correct];
+        html+='<div class="breakdown-item"><p class="q-text">'+escapeHtml(question.question)+'</p><p class="chosen-ans"><strong>Tu respuesta:</strong> '+escapeHtml(chosen)+'</p><p class="correct-ans"><strong>Respuesta correcta:</strong> '+escapeHtml(correct)+'</p><p class="explanation"><strong>Explicación:</strong> '+formatExplanation(question.explanation)+'</p></div>';
+      });
+      const failed=results.filter(result=>result.outcome==="ko").length;
+      if(failed) html+='<div style="text-align:center;margin-top:12px"><button id="retry-failed-btn" class="btn-blue">Repetir solo falladas</button></div>';
+      box.innerHTML=html;
+      const retry=$("#retry-failed-btn");
+      if(retry) retry.addEventListener("click",startFailedOnly);
+    }
+    function renderReview(){
+      const box=$("#score-breakdown");
+      const statusText={ok:"Bien",ko:"Mal",sk:"Sin contestar",pending:"Sin contestar"};
+      const statusClass={ok:"ok",ko:"ko",sk:"sk",pending:"sk"};
+      let html="<h3>Repaso completo de preguntas:</h3>";
+      quizData.forEach((question,index)=>{
+        const result=results.find(item=>item.qIndex===index);
+        const outcome=result?result.outcome:"pending";
+        const chosen=result&&result.chosen!==null?question.options[result.chosen]:"No respondida";
+        const correctIndex=result?result.correct:question.correctAnswer;
+        const correct=question.options[correctIndex];
+        html+='<div class="breakdown-item"><p class="q-text"><span class="pill '+statusClass[outcome]+'">'+statusText[outcome]+'</span> <strong>Pregunta '+(index+1)+':</strong> '+escapeHtml(question.question)+'</p><p class="chosen-ans"><strong>Tu respuesta:</strong> '+escapeHtml(chosen)+'</p><p class="correct-ans"><strong>Respuesta correcta:</strong> '+escapeHtml(correct)+'</p><p class="explanation"><strong>Explicación:</strong> '+formatExplanation(question.explanation)+'</p></div>';
+      });
+      const failed=results.filter(result=>result.outcome==="ko").length;
+      if(failed) html+='<div style="text-align:center;margin-top:12px"><button id="retry-failed-btn" class="btn-blue">Repetir solo falladas</button></div>';
+      box.innerHTML=html;
+      const retry=$("#retry-failed-btn");
+      if(retry) retry.addEventListener("click",startFailedOnly);
+    }
+    function renderReview(filter="all"){
+      const box=$("#score-breakdown");
+      const statusText={ok:"Bien",ko:"Mal",sk:"Sin contestar",pending:"Sin contestar"};
+      const statusClass={ok:"ok",ko:"ko",sk:"sk",pending:"sk"};
+      const allRows=quizData.map((question,index)=>{
+        const result=results.find(item=>item.qIndex===index);
+        return {question,index,result,outcome:result?result.outcome:"pending"};
+      });
+      const visibleRows=filter==="all"?allRows:allRows.filter(row=>row.outcome===filter || (filter==="sk" && row.outcome==="pending"));
+      const totals={
+        ok:allRows.filter(row=>row.outcome==="ok").length,
+        ko:allRows.filter(row=>row.outcome==="ko").length,
+        sk:allRows.filter(row=>row.outcome==="sk" || row.outcome==="pending").length
+      };
+      let html='<h3>Repaso completo de preguntas:</h3>';
+      html+='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px">';
+      html+='<button class="review-filter btn-blue" data-filter="all">Todas ('+allRows.length+')</button>';
+      html+='<button class="review-filter" data-filter="ok">Bien ('+totals.ok+')</button>';
+      html+='<button class="review-filter btn-red" data-filter="ko">Mal ('+totals.ko+')</button>';
+      html+='<button class="review-filter btn-amber" data-filter="sk">Sin contestar ('+totals.sk+')</button>';
+      html+='</div>';
+      html+='<p class="muted" style="text-align:center;margin:6px 0 12px">Acierto: '+Math.round(totals.ok/quizData.length*100)+'% · Fallos: '+Math.round(totals.ko/quizData.length*100)+'% · Sin contestar: '+Math.round(totals.sk/quizData.length*100)+'%</p>';
+      visibleRows.forEach(({question,index,result,outcome})=>{
+        const chosen=result&&result.chosen!==null?question.options[result.chosen]:"No respondida";
+        const correctIndex=result?result.correct:question.correctAnswer;
+        const correct=question.options[correctIndex];
+        html+='<div class="breakdown-item"><p class="q-text"><span class="pill '+statusClass[outcome]+'">'+statusText[outcome]+'</span> <strong>Pregunta '+(index+1)+':</strong> '+escapeHtml(question.question)+'</p><p class="chosen-ans"><strong>Tu respuesta:</strong> '+escapeHtml(chosen)+'</p><p class="correct-ans"><strong>Respuesta correcta:</strong> '+escapeHtml(correct)+'</p><p class="explanation"><strong>Explicación:</strong> '+formatExplanation(question.explanation)+'</p></div>';
+      });
+      if(!visibleRows.length) html+='<p style="text-align:center; padding: 20px 0;">No hay preguntas en este filtro.</p>';
+      html+='<div style="text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">';
+      if(totals.ko) html+='<button class="retry-mode btn-blue" data-mode="ko">Repetir solo falladas</button>';
+      if(totals.sk) html+='<button class="retry-mode btn-amber" data-mode="sk">Repetir omitidas</button>';
+      if(totals.ko || totals.sk) html+='<button class="retry-mode" data-mode="ko-sk">Repetir falladas + omitidas</button>';
+      html+='<button id="export-review-html" class="btn-blue">Exportar resumen HTML</button>';
+      html+='</div>';
+      box.innerHTML=html;
+      $$(".review-filter").forEach(button=>button.addEventListener("click",()=>renderReview(button.dataset.filter)));
+      $$(".retry-mode").forEach(button=>button.addEventListener("click",()=>startReviewMode(button.dataset.mode)));
+      $("#export-review-html")?.addEventListener("click",exportReviewHtml);
+    }
+    function startReviewMode(mode){
+      const selected=quizData.map((_,index)=>index).filter(index=>{
+        const result=results.find(item=>item.qIndex===index);
+        const outcome=result?result.outcome:"sk";
+        return mode==="ko"?outcome==="ko":mode==="sk"?outcome==="sk":outcome==="ko"||outcome==="sk";
+      });
+      if(!selected.length){toast("No hay preguntas para repetir en ese modo.");return}
+      order=selected;
+      results=[];
+      currentQuestionIndex=0;
+      reviewMode=true;
+      recalculateCounts();
+      scoreContainerEl.classList.add("hidden");
+      questionTextEl.parentElement.classList.remove("hidden");
+      finalOverlay.classList.add("hidden");
+      loadQuestion();
+      toast("Modo repaso iniciado.");
+    }
+    function startFailedOnly(){
+      const failed=results.filter(result=>result.outcome==="ko").map(result=>result.qIndex);
+      if(!failed.length){toast("No hay falladas para repetir.");return}
+      order=failed;
+      results=[];
+      currentQuestionIndex=0;
+      reviewMode=true;
+      recalculateCounts();
+      scoreContainerEl.classList.add("hidden");
+      questionTextEl.parentElement.classList.remove("hidden");
+      finalOverlay.classList.add("hidden");
+      loadQuestion();
+      toast("Modo repaso: solo falladas.");
+    }
+    function restartQuiz(){
+      if(!confirm("¿Reiniciar el examen y borrar el progreso guardado?")) return;
+      currentQuestionIndex=0;
+      results=[];
+      order=Array.from({length:quizData.length},(_,index)=>index);
+      reviewMode=false;
+      if(settings.shuffleQ) shuffleInPlace(order);
+      recalculateCounts();
+      clearProgress();
+      scoreContainerEl.classList.add("hidden");
+      questionTextEl.parentElement.classList.remove("hidden");
+      finalOverlay.classList.add("hidden");
+      loadQuestion();
+      updateLiveStatsBars();
+      updateRing();
+    }
+    function exportResults(){
+      const data={title:document.title,date:new Date().toISOString(),score:computeLiveScore(),correctCount,incorrectCount,skippedCount,results};
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="resultado-examen.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+    function buildReviewRows(){
+      const statusText={ok:"Bien",ko:"Mal",sk:"Sin contestar",pending:"Sin contestar"};
+      return quizData.map((question,index)=>{
+        const result=results.find(item=>item.qIndex===index);
+        const outcome=result?result.outcome:"pending";
+        const chosen=result&&result.chosen!==null?question.options[result.chosen]:"No respondida";
+        const correctIndex=result?result.correct:question.correctAnswer;
+        return {number:index+1,status:statusText[outcome],question:question.question,chosen,correct:question.options[correctIndex],explanation:normalizeExplanation(question.explanation)};
+      });
+    }
+    function exportReviewHtml(){
+      const rows=buildReviewRows();
+      const score=computeLiveScore().toFixed(2);
+      const body=rows.map(row=>'<section><h2>Pregunta '+row.number+' · '+escapeHtml(row.status)+'</h2><p><strong>Pregunta:</strong> '+escapeHtml(row.question)+'</p><p><strong>Tu respuesta:</strong> '+escapeHtml(row.chosen)+'</p><p><strong>Respuesta correcta:</strong> '+escapeHtml(row.correct)+'</p><p><strong>Explicación:</strong> '+escapeHtml(row.explanation)+'</p></section>').join("");
+      const documentHtml='<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Resumen del examen</title><style>body{font-family:Arial,sans-serif;line-height:1.45;margin:24px;color:#172033}section{border-bottom:1px solid #ddd;padding:12px 0}h1{margin-bottom:4px}h2{font-size:1.05rem}</style></head><body><h1>'+escapeHtml(document.title)+'</h1><p><strong>Nota:</strong> '+score+' · <strong>Aciertos:</strong> '+correctCount+' · <strong>Fallos:</strong> '+incorrectCount+' · <strong>Sin contestar:</strong> '+skippedCount+'</p>'+body+'</body></html>';
+      const blob=new Blob([documentHtml],{type:"text/html"});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="resumen-examen.html";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+    function hasActiveProgress(){
+      const answered=correctCount+incorrectCount+skippedCount;
+      return answered>0 && answered<totalQuestions;
+    }
+    function confettiBurst(amount=100){
+      for(let index=0;index<amount;index++){
+        const piece=document.createElement("div");
+        piece.className="confetti";
+        piece.style.left=100*Math.random()+"vw";
+        piece.style.background="hsl("+Math.floor(360*Math.random())+",90%,60%)";
+        piece.style.animation="fallConfetti "+(3+2*Math.random())+"s linear forwards";
+        piece.style.width=6+6*Math.random()+"px";
+        piece.style.height=10+10*Math.random()+"px";
+        piece.style.transform="rotate("+360*Math.random()+"deg)";
+        document.body.appendChild(piece);
+        setTimeout(()=>piece.remove(),6000);
+      }
+    }
+    document.getElementById("submit-btn").addEventListener("click",submitAnswer);
+    document.getElementById("skip-btn").addEventListener("click",skipQuestion);
+    document.getElementById("next-btn").addEventListener("click",nextQuestion);
+    document.getElementById("ovl-restart").addEventListener("click",restartQuiz);
+    document.getElementById("ovl-close").addEventListener("click",()=>finalOverlay.classList.add("hidden"));
+    document.addEventListener("keydown",event=>{
+      const key=event.key.toLowerCase();
+      if(key==="enter") document.getElementById("submit-btn").classList.contains("hidden")?document.getElementById("next-btn").classList.contains("hidden")||nextQuestion():submitAnswer();
+      else if(key==="s" && !document.getElementById("skip-btn").classList.contains("hidden")) skipQuestion();
+      else if(key==="n" && !document.getElementById("next-btn").classList.contains("hidden")) nextQuestion();
+      else if(key==="r" && !document.getElementById("score-container").classList.contains("hidden")) restartQuiz();
+      else if(key==="arrowleft") goToQuestion(currentQuestionIndex-1);
+      else if(key==="arrowright") goToQuestion(currentQuestionIndex+1);
+      else if(/^[1-4]$/.test(key)){
+        const input=document.querySelector("#opt"+(Number(key)-1));
+        if(input && !input.disabled) input.checked=true;
+      }
+    });
+    window.addEventListener("beforeunload",event=>{
+      if(!hasActiveProgress()) return;
+      event.preventDefault();
+      event.returnValue="";
+    });
+    document.addEventListener("DOMContentLoaded",()=>{
+      if(settings.shuffleQ) shuffleInPlace(order);
+      restoreProgress();
+      loadQuestion();
+      updateLiveStatsBars();
+      updateRing();
+      const finalActions=$("#final-actions");
+      if(finalActions && !$("#ovl-export-json")){
+        const button=document.createElement("button");
+        button.id="ovl-export-json";
+        button.textContent="Exportar resultado";
+        button.addEventListener("click",exportResults);
+        finalActions.appendChild(button);
+      }
+    });
+
+  </script>
+</body>
+</html>
