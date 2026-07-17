@@ -66,7 +66,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      min-height: 118px;
+      min-height: 154px;
       padding: 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -89,7 +89,8 @@
       margin-bottom: 6px;
     }
     .card strong {
-      font-size: .95rem;
+      font-size: 1rem;
+      line-height: 1.35;
       color: var(--text);
     }
     .badge {
@@ -105,12 +106,12 @@
     @media (max-width: 980px) {
       .wrap { padding: 18px 15px; }
       .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .card { min-height: 104px; padding: 12px; }
+      .card { min-height: 132px; padding: 12px; }
     }
     @media (max-width: 600px) {
       .wrap { padding: 14px 10px; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .card { min-height: 96px; padding: 10px; }
+      .card { min-height: 118px; padding: 10px; }
       .card .kicker { font-size: .78rem; }
       .card strong { font-size: .82rem; }
       .badge { font-size: .68rem; padding: 3px 6px; }
@@ -167,17 +168,34 @@
     draw();
 
     const pad2 = number => number.toString().padStart(2, "0");
-    const temas = Array.from({ length: 20 }, (_, index) => {
-      const numero = index + 1;
-      const tag = pad2(numero);
-      return { numero, titulo: `TEMA ${tag}`, href: `tema-${tag}.html` };
-    });
+    const temas = [
+      {"numero": 1, "titulo": "INTRODUCTIONS AND DAILY DIALOGUES", "href": "tema-01.html"},
+      {"numero": 2, "titulo": "ASKING FOR AND GIVING PERSONAL INFORMATION", "href": "tema-02.html"},
+      {"numero": 3, "titulo": "DAILY ROUTINES", "href": "tema-03.html"},
+      {"numero": 4, "titulo": "SOCIAL NETWORKS: THE NETIQUETTE", "href": "tema-04.html"},
+      {"numero": 5, "titulo": "INSTANT MESSAGING", "href": "tema-05.html"},
+      {"numero": 6, "titulo": "THE TIME", "href": "tema-06.html"},
+      {"numero": 7, "titulo": "ASKING FOR AND GIVING OPINIONS: REVIEWS", "href": "tema-07.html"},
+      {"numero": 8, "titulo": "ASKING FOR AND GIVING OPINIONS: COMPLAINT SHEETS", "href": "tema-08.html"},
+      {"numero": 9, "titulo": "ASKING FOR AND GIVING DIRECTIONS", "href": "tema-09.html"},
+      {"numero": 10, "titulo": "VISITING THE HOSPITAL", "href": "tema-10.html"},
+      {"numero": 11, "titulo": "PHONE CALLS", "href": "tema-11.html"},
+      {"numero": 12, "titulo": "BUSINESS TRIPS. MEANS OF TRANSPORT AND TICKETS", "href": "tema-12.html"},
+      {"numero": 13, "titulo": "TV AND CINEMATOGRAPHY", "href": "tema-13.html"},
+      {"numero": 14, "titulo": "ENVIRONMENT", "href": "tema-14.html"},
+      {"numero": 15, "titulo": "TALKS AND CONFERENCES", "href": "tema-15.html"},
+      {"numero": 16, "titulo": "FORMAL EMAILS", "href": "tema-16.html"},
+      {"numero": 17, "titulo": "INFORMAL EMAILS", "href": "tema-17.html"},
+      {"numero": 18, "titulo": "MAGAZINES AND NEWSPAPERS: THE ARTICLE", "href": "tema-18.html"},
+      {"numero": 19, "titulo": "MAGAZINES AND NEWSPAPERS: JOB ADVERTISEMENTS", "href": "tema-19.html"},
+      {"numero": 20, "titulo": "CV AND JOB INTERVIEW", "href": "tema-20.html"}
+    ];
 
     document.getElementById("grid").innerHTML = temas.map(item => `
       <a class="card" href="${item.href}">
         <div class="kicker">EXAMEN</div>
         <strong>${item.titulo}</strong>
-        <span class="badge">${pad2(item.numero)}</span>
+        <span class="badge">Tema ${item.numero}</span>
       </a>
     `).join("");
   </script>
